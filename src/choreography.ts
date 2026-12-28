@@ -309,7 +309,7 @@ function editorial() {
     ease: 'power2.out',
   })
   gsap.fromTo(
-    '.family-photo img',
+    '.consultation-photo img',
     { yPercent: -6, scale: 1.15 },
     { yPercent: 5, scale: 1.12, ease: 'none', scrollTrigger: parallax('.invitation') },
   )

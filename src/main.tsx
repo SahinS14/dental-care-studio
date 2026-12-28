@@ -216,8 +216,8 @@ function Visit() {
         <img loading="lazy" src="/art/orchid.webp" alt="" />
       </div>
       <div className="invitation">
-        <div className="family-photo" aria-hidden>
-          <img src="/art/generations.webp" alt="" loading="lazy" />
+        <div className="consultation-photo" aria-hidden>
+          <img src="/art/booking-consultation.webp" alt="" loading="lazy" />
         </div>
         <Reveal className="footer-top">
           <div>

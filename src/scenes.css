@@ -509,7 +509,7 @@
   position: absolute;
 }
 .chapter-1 .panel-image img {
-  object-position: 70% 43%;
+  object-position: 50% 40%;
 }
 .panel-info {
   display: flex;
@@ -840,16 +840,22 @@ footer {
   background: #43000c;
   isolation: isolate;
 }
-.family-photo {
+.consultation-photo {
   position: absolute;
   inset: 0;
   z-index: -1;
   overflow: hidden;
 }
-.family-photo img {
+.consultation-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #380611b0, #38061166 40%, transparent 63%);
+}
+.consultation-photo img {
   width: 100%;
   height: 100%;
-  object-position: 76% center;
+  object-position: right center;
   object-fit: cover;
 }
 .footer-top {
@@ -1468,12 +1474,15 @@ footer .details {
   .invitation {
     padding-top: 68vw;
   }
-  .family-photo {
+  .consultation-photo {
     height: 82vw;
     mask-image: linear-gradient(black 64%, transparent);
   }
-  .family-photo img {
-    object-position: 99% 50%;
+  .consultation-photo img {
+    object-position: right 54%;
+  }
+  .consultation-photo::after {
+    background: linear-gradient(0deg, #43000c8a, transparent 35%);
   }
   .footer-top {
     padding: 0 var(--inset) 13vw;
