@@ -1,74 +1,72 @@
 import { useState } from 'react'
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
-import { Label } from './ui'
+import { ArrowUpRight, Play } from 'lucide-react'
+import { Film, Label } from './ui'
 import './stories.css'
 
-const frames = [
-  { image: '/art/portrait-editorial.webp', alt: '', label: 'The smile' },
-  {
-    image: '/art/precision-tools.webp',
-    alt: 'An illustrated dental mirror, explorers and handpiece on burgundy silk',
-    label: 'The tools',
-  },
-  { image: '/art/at-work.jpg', alt: 'Dr. Akansha D. Tilokani at work in the studio', label: 'The care' },
-]
-
-function StoryImage({ frame }: { frame: (typeof frames)[number] }) {
+export function Technology() {
   return (
-    <figure className="story-frame">
-      <img src={frame.image} alt={frame.alt} loading="lazy" />
-      <figcaption>{frame.label}</figcaption>
-    </figure>
-  )
-}
-
-export function Philosophy() {
-  return (
-    <section className="philosophy" id="approach" aria-labelledby="approach-title">
-      <div className="story-visual" aria-hidden="true">
-        {frames.map((frame) => (
-          <StoryImage key={frame.label} frame={frame} />
-        ))}
-      </div>
-      <div className="story-chapters">
-        <article className="story-chapter">
-          <Label>Our approach</Label>
-          <h2 id="approach-title">
-            Keep what makes your smile <em>yours.</em>
+    <section className="technology" id="approach" aria-labelledby="technology-title">
+      <header className="technology-heading">
+        <div>
+          <Label>Latest technology</Label>
+          <h2 id="technology-title">
+            A closer look.
+            <br /> <em>More precise care.</em>
           </h2>
+        </div>
+        <div className="technology-intro">
           <p>
-            Tell us what brought you in and what you’d like to preserve. We start there, whether you’re
-            here about a single tooth or the shape of your smile.
+            See how Dr. Akansha D. Tilokani uses magnification, focused light and fine instruments to
+            work in the small spaces inside a tooth.
           </p>
-          <a className="story-link" href="#instruments">
-            A closer look <ArrowDown size={17} />
+          <a className="story-link" href="#endo">
+            Explore root canal care <ArrowUpRight size={17} />
           </a>
-          <StoryImage frame={frames[0]} />
+        </div>
+      </header>
+
+      <div className="technology-gallery" id="instruments">
+        <figure className="technology-feature">
+          <div className="technology-image">
+            <img
+              src="/art/at-work.jpg"
+              alt="Dr. Akansha D. Tilokani performing treatment with magnifying loupes"
+              loading="lazy"
+            />
+          </div>
+          <figcaption>
+            <div>
+              <h3>In the treatment room</h3>
+              <p>Dr. Akansha D. Tilokani, micro-endodontist</p>
+            </div>
+            <Film index={0} className="technology-play">
+              <Play size={16} fill="currentColor" /> Watch the studio film
+            </Film>
+          </figcaption>
+        </figure>
+
+        <article className="technology-tool">
+          <div className="technology-image">
+            <img src="/art/instruments.jpg" alt="Dental handpieces at the studio" loading="lazy" />
+          </div>
+          <div className="technology-tool-copy">
+            <h3>Dental handpieces</h3>
+            <p>Different tips let the dentist work on a small area of tooth or polish a restoration.</p>
+          </div>
         </article>
-        <article className="story-chapter" id="instruments">
-          <Label>Dental instruments</Label>
-          <h3>
-            The tools behind <em>the detail.</em>
-          </h3>
-          <p>
-            A small mirror lets us see the surfaces you can’t see yourself. Fine instruments help us
-            examine each tooth and work precisely in tight spaces.
-          </p>
-          <StoryImage frame={frames[1]} />
-        </article>
-        <article className="story-chapter">
-          <Label>Inside the studio</Label>
-          <h3>
-            Precision in <em>practice.</em>
-          </h3>
-          <p>
-            Dr. Akansha D. Tilokani brings her endodontic training to each case, with a focus on
-            preserving your natural tooth when possible.
-          </p>
-          <a className="story-link" href="#treatments">
-            Explore treatments <ArrowUpRight size={17} />
-          </a>
-          <StoryImage frame={frames[2]} />
+
+        <article className="technology-tool">
+          <div className="technology-image">
+            <img
+              src="/art/precision-tools.webp"
+              alt="Illustration of a dental mirror and fine exam instruments"
+              loading="lazy"
+            />
+          </div>
+          <div className="technology-tool-copy">
+            <h3>Mirrors and fine instruments</h3>
+            <p>Angled mirrors help us see behind and between teeth, where a direct view is limited.</p>
+          </div>
         </article>
       </div>
     </section>

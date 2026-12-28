@@ -249,39 +249,33 @@ function careSequence() {
   }
 }
 
-function scrollStories() {
-  const chapters = all('.story-chapter')
-  const frames = all('.story-visual .story-frame')
-  frames.slice(1).forEach((frame, index) => {
-    gsap.to(frame, {
-      clipPath: 'inset(0% 0% 0%)',
-      ease: 'none',
-      scrollTrigger: { trigger: chapters[index + 1], start: 'top 82%', end: 'top 32%', scrub: 0.5 },
-    })
-  })
-  chapters.forEach((chapter, index) => {
-    const images = [frames[index].querySelector('img'), chapter.querySelector('img')]
-    gsap.fromTo(
-      images,
-      { scale: 1.15, yPercent: 5 },
-      {
-        scale: 1.15,
-        yPercent: -5,
-        ease: 'none',
-        scrollTrigger: { trigger: chapter, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
-      },
-    )
-  })
-}
-
 function editorial() {
-  const parallax = (trigger: string) => ({
+  const parallax = (trigger: string | HTMLElement) => ({
     trigger,
     start: 'top bottom',
     end: 'bottom top',
     scrub: 0.55,
   })
-  scrollStories()
+  gsap.from('.technology-heading > div', {
+    y: 40,
+    opacity: 0.45,
+    stagger: 0.12,
+    duration: 0.85,
+    ease: 'power3.out',
+    scrollTrigger: { trigger: '.technology-heading', start: 'top 85%' },
+  })
+  all('.technology-image').forEach((frame) => {
+    const image = frame.querySelector('img')
+    gsap
+      .timeline({ scrollTrigger: parallax(frame), defaults: { ease: 'none' } })
+      .fromTo(
+        frame,
+        { clipPath: 'inset(8% 0% 8% 0%)' },
+        { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.46 },
+        0,
+      )
+      .fromTo(image, { scale: 1.14, yPercent: -4 }, { scale: 1.14, yPercent: 4, duration: 1 }, 0)
+  })
   const portrait = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: parallax('.founder') })
   portrait
     .fromTo(
