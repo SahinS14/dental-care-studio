@@ -66,6 +66,29 @@ function pointerDepth() {
   }
 }
 
+function footerPointer() {
+  const footer = get('#contact')
+  const flower = get('.floral')
+  const x = gsap.quickTo(flower, 'x', { duration: 0.7, ease: 'power3.out' })
+  const y = gsap.quickTo(flower, 'y', { duration: 0.7, ease: 'power3.out' })
+  const move = (event: PointerEvent) => {
+    if (event.pointerType !== 'mouse') return
+    const bounds = footer.getBoundingClientRect()
+    x(gsap.utils.clamp(-32, 32, ((event.clientX - bounds.left) / bounds.width - 0.5) * 64))
+    y(gsap.utils.clamp(-24, 24, ((event.clientY - bounds.top) / bounds.height - 0.5) * 48))
+  }
+  const reset = () => {
+    x(0)
+    y(0)
+  }
+  footer.addEventListener('pointermove', move)
+  footer.addEventListener('pointerleave', reset)
+  return () => {
+    footer.removeEventListener('pointermove', move)
+    footer.removeEventListener('pointerleave', reset)
+  }
+}
+
 function opening() {
   const intro = gsap.timeline({ defaults: { ease: 'power3.out' } })
   intro
@@ -312,6 +335,35 @@ function editorial() {
     { rotation: -24, yPercent: 18 },
     { rotation: 18, yPercent: -9, ease: 'none', scrollTrigger: parallax('footer') },
   )
+  gsap.from('.footer-top .label, .footer-top h2 > :is(span, em), .footer-top .button', {
+    y: 30,
+    opacity: 0.35,
+    stagger: 0.085,
+    duration: 0.75,
+    ease: 'power3.out',
+    scrollTrigger: { trigger: '.footer-top h2', start: 'top 88%', once: true },
+  })
+  for (const [index, column] of all('.details > *').entries()) {
+    gsap.from(column, {
+      y: 24,
+      opacity: 0.45,
+      delay: Math.min(index * 0.06, 0.18),
+      duration: 0.65,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: column, start: 'top 93%', once: true },
+    })
+  }
+  gsap.fromTo(
+    '.credits',
+    { y: 16, opacity: 0.6 },
+    {
+      y: 0,
+      opacity: 1,
+      duration: 0.55,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: '.credits', start: 'top bottom', once: true },
+    },
+  )
   all('[data-reveal]').forEach((el) =>
     gsap.from(el, {
       y: 36,
@@ -339,9 +391,11 @@ export function useChoreography() {
     media.add(careQuery, careSequence)
     media.add('(prefers-reduced-motion: no-preference) and (hover:hover) and (pointer:fine)', () => {
       const stop = smoothWheel(),
-        reset = pointerDepth()
+        reset = pointerDepth(),
+        resetFooter = footerPointer()
       return () => {
         reset()
+        resetFooter()
         stop()
       }
     })

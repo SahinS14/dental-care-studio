@@ -795,6 +795,9 @@ footer {
   font-size: 6.3vw;
   line-height: 0.98;
 }
+.footer-top h2 > :is(span, em) {
+  display: inline-block;
+}
 .footer-top .button {
   background: var(--cream);
 }
@@ -809,6 +812,7 @@ footer .details {
   bottom: -8vw;
   z-index: -1;
   opacity: 0.62;
+  pointer-events: none;
 }
 .menu-films {
   display: flex;
@@ -827,6 +831,20 @@ footer .details {
 }
 .details {
   position: relative;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  footer :is(.footer-logo, .details a, .credits a, .footer-top .button) {
+    transition:
+      translate 0.28s var(--ease-out),
+      color 0.25s ease,
+      background-color 0.25s ease;
+  }
+  footer :is(.footer-logo, .credits a, .footer-top .button):hover {
+    translate: 0 -4px;
+  }
+  footer .details a:not(.footer-logo):hover {
+    translate: 4px 0;
+  }
 }
 @media (max-width: 1000px) {
   .header nav {

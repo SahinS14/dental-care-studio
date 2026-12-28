@@ -166,11 +166,11 @@ function Visit() {
         <div className="consultation-photo" aria-hidden>
           <img src="/art/booking-consultation.webp" alt="" loading="lazy" />
         </div>
-        <Reveal className="footer-top">
+        <div className="footer-top">
           <div>
             <Label>Visit the studio</Label>
             <h2>
-              Let’s talk about
+              <span>Let’s talk about</span>
               <br />
               <em>your smile.</em>
             </h2>
@@ -178,7 +178,7 @@ function Visit() {
           <Booking>
             Book an appointment <ArrowUpRight size={20} />
           </Booking>
-        </Reveal>
+        </div>
       </div>
       <div className="details">
         <a href="#home" className="footer-logo">
