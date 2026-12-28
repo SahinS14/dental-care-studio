@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, ArrowUp, MapPin, Play, ArrowLeft, ArrowRight } from 'lucide-react'
 import { useChoreography, useReducedMotion } from './choreography'
 import { Treatments } from './Treatments'
+import { Transformations } from './Transformations'
 import { Header, Reveal, Booking, Film, Label, Spark, Instagram } from './ui'
 import { Hero, Philosophy } from './Hero'
 import { phones, tel, films, directions, instagram } from './studio'
@@ -299,6 +300,7 @@ function App() {
         <Hero />
         <Philosophy />
         <Treatments />
+        <Transformations />
         <Founder />
         <Journal />
       </main>
