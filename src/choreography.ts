@@ -249,6 +249,38 @@ function careSequence() {
   }
 }
 
+function scrollStories() {
+  const chapters = all('.story-chapter')
+  const frames = all('.story-visual .story-frame')
+  frames.slice(1).forEach((frame, index) => {
+    gsap.to(frame, {
+      clipPath: 'inset(0% 0% 0%)',
+      ease: 'none',
+      scrollTrigger: { trigger: chapters[index + 1], start: 'top 82%', end: 'top 32%', scrub: 0.5 },
+    })
+  })
+  chapters.forEach((chapter, index) => {
+    const images = [frames[index].querySelector('img'), chapter.querySelector('img')]
+    gsap.fromTo(
+      images,
+      { scale: 1.15, yPercent: 5 },
+      {
+        scale: 1.15,
+        yPercent: -5,
+        ease: 'none',
+        scrollTrigger: { trigger: chapter, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
+      },
+    )
+  })
+
+  const reviewScroll = { trigger: '.testimonials', start: 'top bottom', end: 'bottom top', scrub: 0.6 }
+  gsap
+    .timeline({ defaults: { ease: 'none' }, scrollTrigger: reviewScroll })
+    .fromTo('.reviews-photo', { yPercent: -8, scale: 1.15 }, { yPercent: 8, scale: 1.04 }, 0)
+    .fromTo('.reviews-content', { y: 76, rotate: -3 }, { y: -24, rotate: 0, ease: 'power2.out' }, 0)
+    .fromTo('.reviews-quote', { yPercent: 18 }, { yPercent: -18 }, 0)
+}
+
 function editorial() {
   const parallax = (trigger: string) => ({
     trigger,
@@ -256,29 +288,7 @@ function editorial() {
     end: 'bottom top',
     scrub: 0.55,
   })
-  const philosophy = gsap.timeline({
-    defaults: { ease: 'none' },
-    scrollTrigger: { ...parallax('.philosophy'), start: 'top 88%', end: 'bottom 12%', scrub: 0.65 },
-  })
-  philosophy
-    .fromTo(
-      '.philosophy-portrait',
-      { clipPath: 'inset(8% 12% 8% 12%)' },
-      { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.55, ease: 'power2.out' },
-      0,
-    )
-    .fromTo(
-      '.philosophy-portrait img',
-      { scale: 1.18, yPercent: 5 },
-      { scale: 1.04, yPercent: -3, duration: 1 },
-      0,
-    )
-    .from(
-      '.philosophy-kicker,.philosophy-copy h2,.philosophy-copy>p,.philosophy-cta,.philosophy-index',
-      { y: 26, opacity: 0, stagger: 0.07, duration: 0.42, ease: 'power2.out' },
-      0.12,
-    )
-    .fromTo('.philosophy-field', { xPercent: 5 }, { xPercent: 0, duration: 1 }, 0)
+  scrollStories()
   const portrait = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: parallax('.founder') })
   portrait
     .fromTo(

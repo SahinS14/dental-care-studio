@@ -5,7 +5,8 @@ import { useChoreography, useReducedMotion } from './choreography'
 import { Treatments } from './Treatments'
 import { Transformations } from './Transformations'
 import { Header, Reveal, Booking, Film, Label, Spark, Instagram } from './ui'
-import { Hero, Philosophy } from './Hero'
+import { Hero } from './Hero'
+import { Philosophy, Testimonials } from './Stories'
 import { phones, tel, films, directions, instagram } from './studio'
 import 'lenis/dist/lenis.css'
 import './style.css'
@@ -302,6 +303,7 @@ function App() {
         <Treatments />
         <Transformations />
         <Founder />
+        <Testimonials />
         <Journal />
       </main>
       <Visit />

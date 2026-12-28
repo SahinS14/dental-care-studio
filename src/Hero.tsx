@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowUpRight, MapPin, Pause, Play } from 'lucide-react'
+import { ArrowDown, MapPin, Pause, Play } from 'lucide-react'
 import { useReducedMotion } from './choreography'
 import { Film, Spark } from './ui'
 
@@ -159,43 +159,6 @@ export function Hero() {
         </div>
       </div>
       <div id="studio" className="studio-anchor" />
-    </section>
-  )
-}
-
-export function Philosophy() {
-  return (
-    <section className="philosophy" aria-label="Our approach">
-      <div className="philosophy-field" aria-hidden />
-      <figure className="philosophy-portrait">
-        <img src="/art/portrait-editorial.webp" alt="" loading="lazy" />
-        <figcaption>Natural smiles, thoughtfully cared for</figcaption>
-      </figure>
-      <div className="philosophy-copy">
-        <div className="philosophy-kicker">
-          <Spark /> A more personal kind of dentistry
-        </div>
-        <h2>
-          Keep what
-          <br />
-          makes your smile
-          <br />
-          <em>yours.</em>
-        </h2>
-        <p>
-          Your smile already belongs to you. We look closely, listen first and build care around the
-          features that make it your own.
-        </p>
-        <a href="#treatments" className="philosophy-cta">
-          Explore treatments <ArrowUpRight size={18} />
-        </a>
-        <span className="philosophy-index">
-          01 <i /> A thoughtful approach
-        </span>
-      </div>
-      <span className="philosophy-side" aria-hidden>
-        THE DENTAL CARE STUDIO · BHUBANESWAR
-      </span>
     </section>
   )
 }
