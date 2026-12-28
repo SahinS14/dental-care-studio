@@ -272,13 +272,6 @@ function scrollStories() {
       },
     )
   })
-
-  const reviewScroll = { trigger: '.testimonials', start: 'top bottom', end: 'bottom top', scrub: 0.6 }
-  gsap
-    .timeline({ defaults: { ease: 'none' }, scrollTrigger: reviewScroll })
-    .fromTo('.reviews-photo', { yPercent: -8, scale: 1.15 }, { yPercent: 8, scale: 1.04 }, 0)
-    .fromTo('.reviews-content', { y: 76, rotate: -3 }, { y: -24, rotate: 0, ease: 'power2.out' }, 0)
-    .fromTo('.reviews-quote', { yPercent: 18 }, { yPercent: -18 }, 0)
 }
 
 function editorial() {

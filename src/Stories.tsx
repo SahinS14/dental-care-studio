@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { Label } from './ui'
 import './stories.css'
@@ -80,24 +81,68 @@ const reviewsUrl =
     'The Dental Care Studio, Plot No. 8/5197, Tamarind Road, Sailashree Vihar, Bhubaneswar Odisha 751021',
   )
 
+const reviewTopics = [
+  {
+    name: 'First visits',
+    image: '/images/studio.jpg',
+    text: 'Bring your questions and tell us what you’d like help with. We’ll talk through the next steps with you.',
+  },
+  {
+    name: 'Root canal care',
+    image: '/art/at-work.jpg',
+    text: 'Speak with our endodontist about your tooth, what treatment involves and what to expect afterward.',
+  },
+  {
+    name: 'Smile design',
+    image: '/art/portrait-editorial.webp',
+    text: 'Talk through the changes you have in mind, from shade to shape, and the features you want to keep.',
+  },
+  {
+    name: 'Restorative care',
+    image: '/art/glass.webp',
+    text: 'Discuss options for a damaged or missing tooth and how a restoration may fit alongside your natural teeth.',
+  },
+]
+
 export function Testimonials() {
+  const [paused, setPaused] = useState(false)
   return (
     <section className="testimonials" id="testimonials" aria-labelledby="testimonials-title">
-      <figure className="reviews-photo">
-        <img src="/images/studio.jpg" alt="Inside The Dental Care Studio" loading="lazy" />
-      </figure>
-      <div className="reviews-content">
-        <span className="reviews-quote" aria-hidden="true">
-          “
-        </span>
-        <Label>Patient reviews</Label>
-        <h2 id="testimonials-title">
-          In their <em>own words.</em>
-        </h2>
-        <p>Find The Dental Care Studio on Google Maps to read or share an experience.</p>
+      <header className="reviews-heading">
+        <div>
+          <Label>Patient reviews</Label>
+          <h2 id="testimonials-title">
+            In their <em>own words.</em>
+          </h2>
+        </div>
         <a className="story-link" href={reviewsUrl} target="_blank" rel="noreferrer">
           Find reviews on Google Maps <ArrowUpRight size={17} />
         </a>
+      </header>
+      <div className="reviews-window" data-paused={paused}>
+        <div className="reviews-track">
+          {[false, true].map((duplicate) => (
+            <div className="reviews-group" key={String(duplicate)} aria-hidden={duplicate || undefined}>
+              {reviewTopics.map((topic) => (
+                <article className="reviews-card" key={topic.name}>
+                  <div className="reviews-person">
+                    <img src={topic.image} alt="" width="58" height="58" loading="lazy" />
+                    <h3>{topic.name}</h3>
+                  </div>
+                  <div className="reviews-message">
+                    <span>What to expect</span>
+                    <p>{topic.text}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="reviews-actions">
+        <button type="button" onClick={() => setPaused(!paused)}>
+          {paused ? 'Resume scrolling' : 'Pause scrolling'}
+        </button>
       </div>
     </section>
   )
