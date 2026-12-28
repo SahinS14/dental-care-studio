@@ -276,27 +276,17 @@ function editorial() {
       )
       .fromTo(image, { scale: 1.14, yPercent: -4 }, { scale: 1.14, yPercent: 4, duration: 1 }, 0)
   })
-  const portrait = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: parallax('.founder') })
-  portrait
-    .fromTo(
-      '.founder-frame',
-      { clipPath: 'inset(15% 32% 15% 32% round 45%)' },
-      { clipPath: 'inset(0% 0% 0% 0% round 0%)', duration: 0.37, ease: 'power2.out' },
-      0.03,
-    )
-    .fromTo(
-      '.founder-frame img',
-      { scale: 1.25, yPercent: 8 },
-      { scale: 1.06, yPercent: -3, duration: 1 },
-      0,
-    )
-    .fromTo('.working', { rotation: -15, yPercent: 48 }, { rotation: 6, yPercent: -42, duration: 1 }, 0)
-    .from(
-      '.founder-bio > *',
-      { y: 42, opacity: 0, duration: 0.22, stagger: 0.025, ease: 'power2.out' },
-      0.05,
-    )
-    .fromTo('.seal svg:first-child', { rotate: -60 }, { rotate: 100, duration: 1 }, 0)
+  gsap
+    .timeline({ defaults: { ease: 'none' }, scrollTrigger: parallax('.founder') })
+    .fromTo('.founder-frame img', { scale: 1.1, yPercent: -3 }, { scale: 1.1, yPercent: 3 }, 0)
+  gsap.from('.founder-bio > *, .founder-portrait figcaption', {
+    y: 24,
+    opacity: 0.5,
+    stagger: 0.09,
+    duration: 0.8,
+    ease: 'power3.out',
+    scrollTrigger: { trigger: '.founder-bio', start: 'top 88%' },
+  })
   const fan = gsap.timeline({
     scrollTrigger: { trigger: '.reels', start: 'top bottom', end: 'top 36%', scrub: 0.55 },
   })

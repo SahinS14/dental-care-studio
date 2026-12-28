@@ -4,67 +4,14 @@ import { ArrowUpRight, ArrowUp, MapPin, Play, ArrowLeft, ArrowRight } from 'luci
 import { useChoreography, useReducedMotion } from './choreography'
 import { Treatments } from './Treatments'
 import { Transformations } from './Transformations'
-import { Header, Reveal, Booking, Film, Label, Spark, Instagram } from './ui'
+import { Header, Reveal, Booking, Film, Label, Instagram } from './ui'
 import { Hero } from './Hero'
+import { Founder } from './Founder'
 import { Technology, Testimonials } from './Stories'
 import { phones, tel, films, directions, instagram } from './studio'
 import 'lenis/dist/lenis.css'
 import './style.css'
 import './scenes.css'
-
-function Founder() {
-  return (
-    <section className="founder" id="doctor">
-      <div className="doctor-photo">
-        <div className="founder-frame">
-          <img
-            src="/images/doctor.webp"
-            alt="Dr. Akansha D. Tilokani, founder of The Dental Care Studio"
-            loading="lazy"
-          />
-        </div>
-        <img
-          className="working"
-          src="/art/at-work.jpg"
-          alt="Dr. Tilokani at work in the studio"
-          loading="lazy"
-        />
-        <div className="seal" aria-hidden>
-          <svg viewBox="0 0 120 120">
-            <path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1 -88 0" fill="none" />
-            <text>
-              <textPath href="#ring" textLength="276">
-                THE DENTAL CARE STUDIO　✦　BHUBANESWAR　✦　
-              </textPath>
-            </text>
-          </svg>
-          <Spark />
-        </div>
-      </div>
-      <div className="founder-bio">
-        <Label>Founder &amp; lead specialist</Label>
-        <h2>
-          Dr. Akansha
-          <br />
-          <em>D. Tilokani</em>
-        </h2>
-        <strong>BDS, MDS · Conservative Dentistry and Endodontics</strong>
-        <p>
-          Dr. Tilokani founded The Dental Care Studio in Sailashree Vihar. A micro-endodontist and root
-          canal specialist, she has a particular interest in preserving natural teeth, including those
-          with complex root canals.
-        </p>
-        <p>
-          She completed her MDS at Kalinga Institute of Dental Sciences, KIIT University, where she
-          serves as a Senior Lecturer. She also practises as a consulting endodontist in Bhubaneswar.
-        </p>
-        <Booking>
-          Book a visit <ArrowUpRight size={19} />
-        </Booking>
-      </div>
-    </section>
-  )
-}
 
 function FilmCover({ id, placeholder }: { id: string; placeholder: boolean }) {
   const preview = useRef<HTMLVideoElement>(null)

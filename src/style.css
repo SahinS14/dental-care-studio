@@ -308,68 +308,6 @@ em {
 .menu-trigger {
   display: none;
 }
-/* Doctor */
-.founder {
-  background: #f8e3e0;
-  display: grid;
-  grid-template-columns: 40% 46%;
-  gap: 14%;
-  align-items: center;
-  padding: 9vw 10vw;
-}
-.doctor-photo {
-  position: relative;
-}
-.founder-frame > img {
-  width: 100%;
-  height: 100%;
-  aspect-ratio: 0.77;
-  object-fit: cover;
-  object-position: center 40%;
-  border-radius: 50% 50% 13px 13px / 38% 38% 13px 13px;
-}
-.seal {
-  position: absolute;
-  right: -13%;
-  top: 57%;
-  width: 32%;
-  aspect-ratio: 1;
-  background: var(--wine);
-  border-radius: 50%;
-  color: var(--rose);
-  display: grid;
-  place-items: center;
-}
-.seal svg {
-  width: 100%;
-  grid-area: 1/1;
-}
-.seal text {
-  font-size: 9px;
-  fill: currentColor;
-  font-weight: 500;
-  letter-spacing: 1.7px;
-}
-.seal svg + svg {
-  width: 35%;
-}
-.founder-bio h2 {
-  font-size: clamp(56px, 6.25vw, 130px);
-  margin-top: 3vw;
-}
-.founder-bio strong {
-  display: block;
-  margin: 1.6vw 0 2.2vw;
-  color: var(--wine);
-  font-size: clamp(14px, 1.1vw, 26px);
-  font-weight: 570;
-}
-.founder-bio p + p {
-  margin-top: 1em;
-}
-.founder-bio .button {
-  margin-top: clamp(26px, 2.4vw, 58px);
-}
 /* Film gallery */
 .journal {
   padding: 9vw var(--inset) 10vw;

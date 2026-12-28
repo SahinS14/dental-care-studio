@@ -781,41 +781,7 @@
   color: #70585a;
   font-size: 12px;
 }
-/* The founder, journal and invitation */
-.founder {
-  background: #fff8f2;
-  padding: 11vw 10vw;
-  overflow: hidden;
-}
-.founder-frame {
-  aspect-ratio: 0.78;
-  overflow: hidden;
-  border-radius: 49% 49% 3px 3px/38% 38% 3px 3px;
-}
-.founder-frame > img {
-  height: 100%;
-  object-position: 50% 56%;
-  border-radius: 0;
-}
-.working {
-  width: 55%;
-  aspect-ratio: 1.26;
-  object-fit: cover;
-  position: absolute;
-  left: -14%;
-  bottom: -8%;
-  border: 6px solid var(--ivory);
-  rotate: -4deg;
-}
-.seal {
-  top: 61%;
-  right: -14%;
-}
-.founder-bio p:not(.label) {
-  color: var(--body);
-  font-size: clamp(15px, 1.15vw, 25px);
-  line-height: 1.65;
-}
+/* Journal and invitation */
 .journal {
   background: #f6e5e0;
   overflow: hidden;
@@ -926,17 +892,6 @@ footer .details {
   }
   .monogram {
     width: 49px;
-  }
-  .founder {
-    padding-inline: 7vw;
-    gap: 10%;
-    grid-template-columns: 41% 49%;
-  }
-  .founder-bio h2 {
-    font-size: clamp(43px, 6.1vw, 60px);
-  }
-  .founder-bio p:not(.label) {
-    font-size: 15px;
   }
   .quick {
     display: none;
@@ -1220,23 +1175,6 @@ footer .details {
   }
   .panel-image img {
     object-position: center 44%;
-  }
-  .founder {
-    display: block;
-    padding: 76px var(--inset);
-  }
-  .doctor-photo {
-    width: 80%;
-    margin: auto auto 72px;
-    max-width: 420px;
-  }
-  .founder-bio h2 {
-    font-size: clamp(56px, 13.4vw, 93px);
-    margin: 26px 0;
-  }
-  .founder-bio strong {
-    margin-bottom: 18px;
-    font-size: 14px;
   }
   .journal {
     padding-block: 72px;
