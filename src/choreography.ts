@@ -256,20 +256,29 @@ function editorial() {
     end: 'bottom top',
     scrub: 0.55,
   })
-  const gallery = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: parallax('.philosophy') })
-  gallery
-    .fromTo('.print.small', { yPercent: 62, rotate: -13 }, { yPercent: -62, rotate: 6, duration: 1 }, 0)
-    .fromTo('.print.tall', { yPercent: 36, rotate: 11 }, { yPercent: -36, rotate: -6, duration: 1 }, 0)
-    .fromTo('.print.gauze', { yPercent: 80, rotate: 15 }, { yPercent: -80, rotate: -12, duration: 1 }, 0)
-    .fromTo('.print.closeup', { yPercent: 50, rotate: -5 }, { yPercent: -50, rotate: 9, duration: 1 }, 0)
-    .fromTo('.print img', { scale: 1.28, yPercent: -7 }, { scale: 1.18, yPercent: 7, duration: 1 }, 0)
-    .from(
-      '.ethos h2 span',
-      { opacity: 0, yPercent: 90, stagger: 0.06, duration: 0.23, ease: 'power2.out' },
-      0.1,
+  const philosophy = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: { ...parallax('.philosophy'), start: 'top 88%', end: 'bottom 12%', scrub: 0.65 },
+  })
+  philosophy
+    .fromTo(
+      '.philosophy-portrait',
+      { clipPath: 'inset(8% 12% 8% 12%)' },
+      { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.55, ease: 'power2.out' },
+      0,
     )
-    .from('.ethos > :not(h2)', { opacity: 0, y: 32, stagger: 0.03, duration: 0.15 }, 0.18)
-    .to('.ethos svg:first-child', { rotation: 165, duration: 1 }, 0)
+    .fromTo(
+      '.philosophy-portrait img',
+      { scale: 1.18, yPercent: 5 },
+      { scale: 1.04, yPercent: -3, duration: 1 },
+      0,
+    )
+    .from(
+      '.philosophy-kicker,.philosophy-copy h2,.philosophy-copy>p,.philosophy-cta,.philosophy-index',
+      { y: 26, opacity: 0, stagger: 0.07, duration: 0.42, ease: 'power2.out' },
+      0.12,
+    )
+    .fromTo('.philosophy-field', { xPercent: 5 }, { xPercent: 0, duration: 1 }, 0)
   const portrait = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: parallax('.founder') })
   portrait
     .fromTo(

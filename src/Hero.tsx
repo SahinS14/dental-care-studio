@@ -166,36 +166,36 @@ export function Hero() {
 export function Philosophy() {
   return (
     <section className="philosophy" aria-label="Our approach">
-      <div className="gallery-type" aria-hidden>
-        <div className="print small">
-          <img src="/images/cosmetic.webp" loading="lazy" alt="" />
+      <div className="philosophy-field" aria-hidden />
+      <figure className="philosophy-portrait">
+        <img src="/art/portrait-editorial.webp" alt="" loading="lazy" />
+        <figcaption>Natural smiles, thoughtfully cared for</figcaption>
+      </figure>
+      <div className="philosophy-copy">
+        <div className="philosophy-kicker">
+          <Spark /> A more personal kind of dentistry
         </div>
-        <div className="print tall">
-          <img src="/images/smile.webp" loading="lazy" alt="" />
-        </div>
-        <div className="print closeup">
-          <img src="/images/general.webp" loading="lazy" alt="" />
-        </div>
-        <div className="print gauze">
-          <img src="/images/endo.webp" loading="lazy" alt="" />
-        </div>
-      </div>
-      <div className="ethos">
-        <Spark />
         <h2>
-          <span>Keep what makes</span>{' '}
-          <span>
-            your smile <em>yours.</em>
-          </span>
+          Keep what
+          <br />
+          makes your smile
+          <br />
+          <em>yours.</em>
         </h2>
         <p>
-          From saving a natural tooth to refining the shape of a smile, we begin with what you want to
-          keep.
+          Your smile already belongs to you. We look closely, listen first and build care around the
+          features that make it your own.
         </p>
-        <a href="#treatments" className="text-link">
+        <a href="#treatments" className="philosophy-cta">
           Explore treatments <ArrowUpRight size={18} />
         </a>
+        <span className="philosophy-index">
+          01 <i /> A thoughtful approach
+        </span>
       </div>
+      <span className="philosophy-side" aria-hidden>
+        THE DENTAL CARE STUDIO · BHUBANESWAR
+      </span>
     </section>
   )
 }
