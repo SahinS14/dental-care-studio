@@ -644,8 +644,7 @@ footer .text-link {
     clip-path: inset(0);
   }
   .circle:hover,
-  .scroll-link:hover .circle,
-  .teaser:hover .play-small {
+  .scroll-link:hover .orbit {
     background: var(--wine);
     color: white;
     border-color: var(--wine);

@@ -287,7 +287,6 @@
   justify-content: space-between;
 }
 .place,
-.teaser,
 .scroll-link {
   display: flex;
   align-items: center;
@@ -298,44 +297,6 @@
 }
 .place svg {
   width: 1.25em;
-}
-.teaser {
-  gap: 17px;
-}
-.teaser-text {
-  text-align: right;
-  font-size: 1.08em;
-}
-.teaser-text small {
-  display: block;
-  opacity: 0.8;
-  margin-top: 4px;
-  font-size: 0.77em;
-  letter-spacing: 0.08em;
-}
-.film-thumb {
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  border-radius: 120px;
-  position: relative;
-  width: clamp(104px, 9.2vw, 185px);
-  aspect-ratio: 1.83;
-  border: 1px solid #fff9;
-}
-.film-thumb img {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: brightness(0.7);
-  transition: transform 0.65s var(--ease-out);
-}
-.film-thumb svg {
-  width: 20px;
-  margin-left: 2px;
-  position: relative;
-  color: white;
 }
 .scroll-link {
   position: absolute;
@@ -406,9 +367,6 @@
   height: 44%;
 }
 @media (hover: hover) and (pointer: fine) {
-  .teaser:hover img {
-    transform: scale(1.16);
-  }
   .header.top .compact:hover {
     background: var(--rose);
   }
@@ -1063,10 +1021,9 @@ footer .details {
   }
   .hero-base {
     bottom: max(22px, 3.5svh);
+    min-height: 44px;
   }
   .scroll-link {
-    position: static;
-    translate: none;
     gap: 0;
   }
   .scroll-link span + span {
@@ -1085,15 +1042,6 @@ footer .details {
   }
   .place svg {
     width: 12px;
-  }
-  .film-thumb {
-    width: 92px;
-  }
-  .teaser {
-    gap: 12px;
-  }
-  .teaser-text {
-    font-size: 13px;
   }
   .film-end h2 {
     font-size: 12.5vw;
@@ -1215,12 +1163,6 @@ footer .details {
   .place {
     font-size: 9px;
   }
-  .teaser-text {
-    font-size: 12px;
-  }
-  .film-thumb {
-    width: 80px;
-  }
 }
 @media (max-height: 679px) and (orientation: portrait) {
   .header {
@@ -1285,12 +1227,6 @@ footer .details {
   }
   .scroll-link span + span {
     display: none;
-  }
-  .teaser-text {
-    font-size: 12px;
-  }
-  .film-thumb {
-    width: 79px;
   }
   .film-end h2 {
     font-size: 14svh;

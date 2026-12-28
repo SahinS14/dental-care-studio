@@ -93,7 +93,7 @@ async function check([width, height, reduce]) {
   assert.equal(draft.hostname, 'wa.me')
   assert(draft.searchParams.get('text').includes('2099'))
   await close()
-  await play('.teaser', 'feature')
+  assert.equal(await page.locator('.still-life button').count(), 0)
   await follow('studio')
   await capture('inside')
   await play('.full-play', 'fullscreen')

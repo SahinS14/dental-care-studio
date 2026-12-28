@@ -110,15 +110,6 @@ export function Hero() {
               </span>
               <span>Scroll to explore</span>
             </a>
-            <Film className="teaser" index={0} onChange={setOpen}>
-              <span className="teaser-text">
-                Studio film<small>00:22</small>
-              </span>
-              <span className="film-thumb">
-                <img src="/images/studio.jpg" alt="" />
-                <Play fill="currentColor" strokeWidth={0} />
-              </span>
-            </Film>
           </div>
         </div>
         <div className="projection">
