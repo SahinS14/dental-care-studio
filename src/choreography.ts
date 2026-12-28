@@ -278,15 +278,19 @@ function editorial() {
   })
   gsap
     .timeline({ defaults: { ease: 'none' }, scrollTrigger: parallax('.founder') })
-    .fromTo('.founder-frame img', { scale: 1.1, yPercent: -3 }, { scale: 1.1, yPercent: 3 }, 0)
-  gsap.from('.founder-bio > *, .founder-portrait figcaption', {
-    y: 24,
-    opacity: 0.5,
-    stagger: 0.09,
-    duration: 0.8,
-    ease: 'power3.out',
-    scrollTrigger: { trigger: '.founder-bio', start: 'top 88%' },
-  })
+    .fromTo('.founder-frame img', { scale: 1.19, yPercent: -6 }, { scale: 1.19, yPercent: 6 }, 0)
+    .fromTo('.founder-portrait', { y: 24 }, { y: -20 }, 0)
+
+  for (const chapter of all('.founder-chapter')) {
+    gsap.from(chapter.querySelectorAll(':scope > :not(dl), .founder-credentials > div'), {
+      y: 38,
+      opacity: 0.22,
+      stagger: 0.09,
+      duration: 0.55,
+      ease: 'power2.out',
+      scrollTrigger: { ...parallax(chapter), start: 'top 92%', end: 'top 42%' },
+    })
+  }
   const fan = gsap.timeline({
     scrollTrigger: { trigger: '.reels', start: 'top bottom', end: 'top 36%', scrub: 0.55 },
   })
